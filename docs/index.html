@@ -11,22 +11,27 @@
 <meta property="og:title" content="Millennio">
 <meta property="og:description" content="Un podcast che racconta ed elabora le opinioni di chi ci spiega il futuro.">
 <meta property="og:url" content="https://yafb.net/millennio/">
-<meta property="og:image" content="https://yafb.net/millennio/img/millennio.jpg">
-<meta name="theme-color" content="#080202">
+<meta property="og:image" content="https://yafb.net/millennio/img/copertina.jpg">
+<meta name="theme-color" content="#5e1d00">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="hero">
-  <img class="hero-img" src="img/millennio.jpg" width="1400" height="1400" alt="" fetchpriority="high">
+  <img class="cover" src="img/copertina.jpg" width="800" height="800" alt="Copertina di Millennio: un buco nero con anello arancione" fetchpriority="high">
   <div class="hero-text">
+    <p class="kind">Podcast</p>
     <h1>Millennio</h1>
-    <p class="lead">Il podcast che racconta ed elabora le opinioni di chi ci spiega il futuro.</p>
-    <a class="cta" href="https://open.spotify.com/show/101sm5q6uPB2FmvE7SY3dr">Ascolta su Spotify</a>
+    <p class="author">Francesco Bianco</p>
   </div>
 </header>
+
+<div class="actions">
+  <p class="lead">Il podcast che racconta ed elabora le opinioni di chi ci spiega il futuro.</p>
+  <a class="cta" href="https://open.spotify.com/show/101sm5q6uPB2FmvE7SY3dr"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 1.7a.7.7 0 0 1 1.05-.6l10.9 6.3a.7.7 0 0 1 0 1.2L4.05 14.9A.7.7 0 0 1 3 14.3z"/></svg>Ascolta su Spotify</a>
+</div>
 
 <main>
   <section class="about" aria-labelledby="cosa">
@@ -43,16 +48,22 @@
     <!-- Per aggiungere una persona: copia un <li> e metti la foto quadrata in img/ -->
     <ul>
       <li>
-        <img src="img/marco-montemagno.jpg" width="720" height="720" loading="lazy" alt="Ritratto di Marco Montemagno">
-        <h3>Marco Montemagno</h3>
-        <p>Imprenditore e divulgatore digitale. Parla a un pubblico molto ampio di intelligenza artificiale, lavoro e business.</p>
-        <a href="https://www.youtube.com/@MarcoMontemagno">Il suo canale YouTube</a>
+        <img src="img/marco-montemagno.jpg" width="192" height="192" loading="lazy" alt="">
+        <div>
+          <h3>Marco Montemagno</h3>
+          <p class="handle">@MarcoMontemagno</p>
+          <p>Imprenditore e divulgatore digitale. Parla a un pubblico molto ampio di intelligenza artificiale, lavoro e business.</p>
+        </div>
+        <a href="https://www.youtube.com/@MarcoMontemagno" aria-label="Canale YouTube di Marco Montemagno">YouTube</a>
       </li>
       <li>
-        <img src="img/salvatore-sanfilippo.jpg" width="720" height="720" loading="lazy" alt="Ritratto di Salvatore Sanfilippo">
-        <h3>Salvatore Sanfilippo</h3>
-        <p>Programmatore siciliano, conosciuto come antirez, creatore di Redis. Parla di intelligenza artificiale con gli occhi di chi scrive software.</p>
-        <a href="https://www.youtube.com/@antirez">Il suo canale YouTube</a>
+        <img src="img/salvatore-sanfilippo.jpg" width="192" height="192" loading="lazy" alt="">
+        <div>
+          <h3>Salvatore Sanfilippo</h3>
+          <p class="handle">@antirez</p>
+          <p>Programmatore siciliano, creatore di Redis. Parla di intelligenza artificiale con gli occhi di chi scrive software.</p>
+        </div>
+        <a href="https://www.youtube.com/@antirez" aria-label="Canale YouTube di Salvatore Sanfilippo">YouTube</a>
       </li>
     </ul>
   </section>
@@ -60,7 +71,7 @@
 
 <footer>
   <p>Millennio è un podcast indipendente di Francesco Bianco. Le persone citate non sono affiliate al podcast e non lo sponsorizzano.</p>
-  <p>Foto dei profili dai rispettivi canali YouTube. Immagine del buco nero M87*: <a href="https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg">Event Horizon Telescope</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>, ridimensionata.</p>
+  <p>Foto dei profili dai rispettivi canali YouTube. Immagine del buco nero M87*: <a href="https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg">Event Horizon Telescope</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>, ritagliata e con l’aggiunta del titolo.</p>
 </footer>
 
 </body>
