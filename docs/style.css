@@ -8,13 +8,14 @@
   --muted: #d9b8a4;
   --line: #3d1c10;
   --edge: #7a3413;
-  --outside: #0a0402;
+  --outside: #0f0302;
   --pad: clamp(1.25rem, 4vw, 3rem);
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-html { background: var(--outside); }
+/* Trama 8x8 in stile desktop di Windows 3.11 */
+html { background: var(--outside) url(img/trama.svg) 0 0 / 16px; }
 body {
   max-width: 60rem; min-height: 100vh; margin: 0 auto; border: solid var(--edge); border-width: 0 1px;
   background: var(--black); color: var(--text); font: 1.0625rem/1.6 Figtree, system-ui, sans-serif;

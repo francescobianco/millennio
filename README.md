@@ -14,7 +14,7 @@ Il terzo millennio è cominciato all'insegna di grandi rivoluzioni. Il secondo s
 
 - **Per chi:** persone curiose che seguono già youtuber e influencer, ma sentono che manca un pezzo del ragionamento
 - **Cosa lo distingue:** una voce, un'idea, pochi minuti; solo audio, senza video
-- **Come si fa trovare:** il tema nel titolo e il link alla puntata condiviso dove se ne sta già discutendo, senza spam
+- **Come si fa trovare:** vocali con un'idea mandati ai podcast che il pubblico ascolta già, e il tema nel titolo di ogni puntata ([strategia completa](DIFFUSION.md))
 - **Primo traguardo:** 10 puntate e 30 persone che tornano
 
 ## Formato
