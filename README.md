@@ -2,11 +2,17 @@
 
 > Cronache di un'umanità che timidamente ma inesorabilmente si affaccia al terzo millennio.
 
-Segui il Podcast a questo link [https://anchor.fm/millennio](https://anchor.fm/millennio)
+Ascolta il podcast su [Spotify](https://open.spotify.com/show/101sm5q6uPB2FmvE7SY3dr)
 
 ## Abstract
 
-Il terzo millennio sta cominciando all'insegna di grandi rivoluzione, il secondo di è chiuso con una rivoluzione industriale che poi è evolutana nella nascita dell'informatica e di internet, nonch'è degli smartphone. Questa primi anni del terzo millennio abbiamo i primi viaggi spaziali civili, l'intelligenza artificiale che gioca con gli arcade dell'Amiga, e molto altro. Possiamo immaginarci come alle porte di un salto verso scenari fantascentifici. 
+Il terzo millennio è cominciato all'insegna di grandi rivoluzioni. Il secondo si è chiuso con una rivoluzione industriale che è poi evoluta nella nascita dell'informatica, di internet e degli smartphone. In questi primi anni del terzo abbiamo già visto i primi viaggi spaziali civili e un'intelligenza artificiale che è passata dal giocare con i vecchi arcade allo scrivere, disegnare e conversare con noi. Possiamo immaginarci alle porte di un salto verso scenari fantascientifici.
+
+## Formato
+
+- **Brevi:** ogni puntata è un messaggio vocale, non un podcast lungo
+- **Asincrone:** nessun calendario, una puntata esce quando c'è qualcosa da dire
+- **Risposte e approfondimenti:** spesso sono vocali in risposta a youtuber e influencer mainstream
 
 ## Piano Editoriale
 
