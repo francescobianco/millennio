@@ -8,6 +8,15 @@ Ascolta il podcast su [Spotify](https://open.spotify.com/show/101sm5q6uPB2FmvE7S
 
 Il terzo millennio è cominciato all'insegna di grandi rivoluzioni. Il secondo si è chiuso con una rivoluzione industriale che è poi evoluta nella nascita dell'informatica, di internet e degli smartphone. In questi primi anni del terzo abbiamo già visto i primi viaggi spaziali civili e un'intelligenza artificiale che è passata dal giocare con i vecchi arcade allo scrivere, disegnare e conversare con noi. Possiamo immaginarci alle porte di un salto verso scenari fantascientifici.
 
+## Posizionamento
+
+**Vocali brevi in risposta a chi ci racconta il futuro.**
+
+- **Per chi:** persone curiose che seguono già youtuber e influencer, ma sentono che manca un pezzo del ragionamento
+- **Cosa lo distingue:** una voce, un'idea, pochi minuti; solo audio, senza video
+- **Come si fa trovare:** il tema nel titolo e il link alla puntata condiviso dove se ne sta già discutendo, senza spam
+- **Primo traguardo:** 10 puntate e 30 persone che tornano
+
 ## Formato
 
 - **Brevi:** ogni puntata è un messaggio vocale, non un podcast lungo
