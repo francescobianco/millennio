@@ -38,7 +38,8 @@ FONDO_DB = -27          # musica sotto il parlato
 STACCO_DB = -8          # musica in primo piano
 STACCO = 3.0
 PAUSA = 0.7
-LUFS = -16
+LUFS = -18              # un po' sotto il -16 consueto dei podcast, per un ascolto comodo
+APERTURA_DB = -3        # intro, sigla e beep insieme, rispetto al parlato
 
 FRASE = ("highpass=f=90,acompressor=threshold=0.015:ratio=6:attack=3:release=70:knee=3,"
          "equalizer=f=2800:t=q:w=1:g=3")
@@ -217,6 +218,9 @@ def main():
     mix[inizio_fondo:] += fondo * ampiezza[inizio_fondo:, None]
     for a, x in voci:
         mix[a:a + len(x)] += x
+    # Apertura piu' bassa: torna a volume pieno mentre la sigla sfuma
+    mix[:inizio_fondo] *= db(APERTURA_DB)
+    mix[inizio_fondo:inizio_fondo + SR // 2] *= db(np.linspace(APERTURA_DB, 0, SR // 2))[:, None]
 
     out = ROOT / "build" / cartella.parent.name / f"{cartella.name}.mp3"
     out.parent.mkdir(parents=True, exist_ok=True)
