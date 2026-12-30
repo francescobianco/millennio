@@ -38,7 +38,10 @@
   }
   bottone.addEventListener("click", () => confessato ? avviso.close() : confessa());
   // Anche chi chiude con Esc deve sapere che era uno scherzo
-  avviso.addEventListener("close", () => { if (!confessato) { confessa(); avviso.showModal(); } });
+  avviso.addEventListener("close", () => {
+    if (!confessato) { confessa(); avviso.showModal(); return; }
+    document.querySelectorAll(".faccia.ferma").forEach(f => f.classList.remove("ferma", "su"));
+  });
 
   document.querySelectorAll(".people li img").forEach(img => {
     const faccia = document.createElement("span"), mano = document.createElement("span");
@@ -54,9 +57,11 @@
       primo = false;
       mano.textContent = scelte[Math.floor(Math.random() * scelte.length)];
       faccia.classList.add("su");
+      // Il dito medio resta sulla faccia finché l'avviso non si chiude
+      faccia.classList.toggle("ferma", mano.textContent === DITO);
       if (mano.textContent === DITO) attesa = setTimeout(() => { if (!avviso.open) accusa(); }, 650);
     });
-    faccia.addEventListener("pointerleave", () => faccia.classList.remove("su"));
+    faccia.addEventListener("pointerleave", () => { if (!faccia.classList.contains("ferma")) faccia.classList.remove("su"); });
   });
 
   document.body.append(avviso);
