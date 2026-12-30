@@ -12,12 +12,11 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 PIPER = Path(os.environ.get("PIPER_DIR", Path.home() / ".local/share/piper"))
 VOCE_PARLATO = PIPER / "voices/it_IT-riccardo-x_low.onnx"
-VOCE_ANNUNCIO = PIPER / "voices/it_IT-paola-medium.onnx"
 SR = 44100
 
 # Regolazioni del montaggio (secondi e decibel)
-ANNUNCIO_INIZIO = 0.7        # "Millennio" entra sulla musica della sigla
-ANNUNCIO_MUSICA_DB = -10     # quanto si abbassa la musica mentre parla
+SIGLA_INIZIO = 4.65     # la sigla entra quando finisce la frase di intro.flac
+INTRO_DB = -17
 SIGLA_FINE = 11.8
 SIGLA_PAROLA = (6.575, 7.235)   # dove dice "musica" in sigla.m4a
 SIGLA_SOLO_MUSICA = (5.88, 6.24)  # musica senza voce, per riempire sotto la parola nuova
@@ -29,10 +28,6 @@ STACCO = 3.0
 PAUSA = 0.7
 LUFS = -16
 
-# "Millennio": voce femminile calda, vicina al microfono
-ANNUNCIO = ("rubberband=pitch=0.93:formant=shifted,highpass=f=80,"
-            "equalizer=f=220:t=q:w=1:g=3,"
-            "acompressor=threshold=0.06:ratio=4:makeup=2,aecho=0.9:0.5:28|55:0.12|0.07")
 PARLATO = ("highpass=f=80,acompressor=threshold=0.1:ratio=3:makeup=2")
 
 
@@ -54,10 +49,10 @@ def carica(f, filtri="anull"):
     return np.frombuffer(r.stdout, np.float32).reshape(-1, 2).copy()
 
 
-def sintesi(testo, tmp, modello, lentezza, filtri, variazione=0.667, ritmo=0.8):
+def sintesi(testo, tmp, modello, lentezza, filtri):
     wav = Path(tmp) / "voce.wav"
     r = subprocess.run([PIPER / "piper/piper", "-m", modello, "--length_scale", str(lentezza),
-                        "--sentence_silence", "0.35", "--noise_scale", str(variazione), "--noise_w", str(ritmo), "-f", wav],
+                        "--sentence_silence", "0.35", "-f", wav],
                        input=" ".join(testo.split()).encode(), capture_output=True)
     if r.returncode:
         errore("piper: " + r.stderr.decode()[-800:])
@@ -130,18 +125,16 @@ def main():
             x = carica(cartella / parola["audio"],
                        f"rubberband=pitch={float(parola.get('tono', 1))}:formant=preserved,highpass=f=80")
             sigla = cambia_parola(sigla, livella(rifila(x), PAROLA_DB))
-            tappe.append((SIGLA_PAROLA[0], f"parola della sigla: {parola['testo']} ({len(rifila(x)) / SR:.2f} s)"))
+            tappe.append((SIGLA_INIZIO + SIGLA_PAROLA[0], f"parola della sigla: {parola['testo']} ({len(rifila(x)) / SR:.2f} s)"))
         sigla[-SR:] *= np.linspace(1, 0, SR)[:, None]
-        annuncio = livella(rifila(sintesi("Millennio.", tmp, VOCE_ANNUNCIO, 2.4, ANNUNCIO, 0.3, 0.2)), -15)
-        a, b = int((ANNUNCIO_INIZIO - .2) * SR), int(ANNUNCIO_INIZIO * SR) + len(annuncio)
-        sigla[:b + SR // 4] *= np.interp(np.arange(b + SR // 4), [a, a + SR // 5, b, b + SR // 4],
-                                         [1, db(ANNUNCIO_MUSICA_DB), db(ANNUNCIO_MUSICA_DB), 1])[:, None]
-        voci += [(0, sigla * db(3)), (int(ANNUNCIO_INIZIO * SR), annuncio)]
-        tappe += [(0, "sigla"), (ANNUNCIO_INIZIO, f"annuncio ({len(annuncio) / SR:.1f} s)")]
+        intro = livella(carica(ROOT / "asset/intro.flac"), INTRO_DB)
+        attacco = int(SIGLA_INIZIO * SR)
+        voci += [(0, intro), (attacco, sigla * db(3))]
+        tappe += [(0, f"intro ({len(intro) / SR:.1f} s)"), (SIGLA_INIZIO, "sigla")]
 
         musica = carica(ROOT / "asset/musica.mp3")
         L = giro(musica)
-        pos = inizio_fondo = len(sigla) - SR // 2
+        pos = inizio_fondo = attacco + len(sigla) - SR // 2
         pos += SR
         stacchi = []
         for p in ricetta["pezzi"]:
