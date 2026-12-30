@@ -11,13 +11,17 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PIPER = Path(os.environ.get("PIPER_DIR", Path.home() / ".local/share/piper"))
-MODELLO = PIPER / "voices/it_IT-riccardo-x_low.onnx"
+VOCE_PARLATO = PIPER / "voices/it_IT-riccardo-x_low.onnx"
+VOCE_ANNUNCIO = PIPER / "voices/it_IT-paola-medium.onnx"
 SR = 44100
 
 # Regolazioni del montaggio (secondi e decibel)
-HAL_INIZIO = 0.7        # "Millennio" entra sulla musica della sigla
-HAL_MUSICA_DB = -10     # quanto si abbassa la musica mentre parla
+ANNUNCIO_INIZIO = 0.7        # "Millennio" entra sulla musica della sigla
+ANNUNCIO_MUSICA_DB = -10     # quanto si abbassa la musica mentre parla
 SIGLA_FINE = 11.8
+SIGLA_PAROLA = (6.575, 7.235)   # dove dice "musica" in sigla.m4a
+SIGLA_SOLO_MUSICA = (5.88, 6.24)  # musica senza voce, per riempire sotto la parola nuova
+PAROLA_DB = -20
 LOOP = 6.0              # durata approssimativa del giro di musica.mp3
 FONDO_DB = -27          # musica sotto il parlato
 STACCO_DB = -8          # musica in primo piano
@@ -25,9 +29,10 @@ STACCO = 3.0
 PAUSA = 0.7
 LUFS = -16
 
-HAL = ("rubberband=pitch=0.84:formant=shifted,highpass=f=90,lowpass=f=5500,"
-       "equalizer=f=180:t=q:w=1:g=4,acompressor=threshold=0.08:ratio=4:makeup=2,"
-       "aecho=0.9:0.5:35|70:0.22|0.12")
+# "Millennio": voce femminile calda, vicina al microfono
+ANNUNCIO = ("rubberband=pitch=0.93:formant=shifted,highpass=f=80,"
+            "equalizer=f=220:t=q:w=1:g=3,"
+            "acompressor=threshold=0.06:ratio=4:makeup=2,aecho=0.9:0.5:28|55:0.12|0.07")
 PARLATO = ("highpass=f=80,acompressor=threshold=0.1:ratio=3:makeup=2")
 
 
@@ -49,10 +54,10 @@ def carica(f, filtri="anull"):
     return np.frombuffer(r.stdout, np.float32).reshape(-1, 2).copy()
 
 
-def sintesi(testo, tmp, lentezza, filtri, variazione=0.667):
+def sintesi(testo, tmp, modello, lentezza, filtri, variazione=0.667, ritmo=0.8):
     wav = Path(tmp) / "voce.wav"
-    r = subprocess.run([PIPER / "piper/piper", "-m", MODELLO, "--length_scale", str(lentezza),
-                        "--sentence_silence", "0.35", "--noise_scale", str(variazione), "-f", wav],
+    r = subprocess.run([PIPER / "piper/piper", "-m", modello, "--length_scale", str(lentezza),
+                        "--sentence_silence", "0.35", "--noise_scale", str(variazione), "--noise_w", str(ritmo), "-f", wav],
                        input=" ".join(testo.split()).encode(), capture_output=True)
     if r.returncode:
         errore("piper: " + r.stderr.decode()[-800:])
@@ -83,6 +88,28 @@ def giro(musica):
     return max(lag, key=lambda k: float(np.dot(m[:n:4], m[k:k + n:4])))
 
 
+def unisci(a, b, n=SR // 100):
+    """Attacca due pezzi con una breve dissolvenza, senza scatti."""
+    f = np.linspace(0, 1, n)[:, None]
+    return np.concatenate([a[:-n], a[-n:] * (1 - f) + b[:n] * f, b[n:]])
+
+
+def cambia_parola(sigla, x):
+    """Sostituisce "musica" con x, tenendo sotto la musica della sigla."""
+    a, b = (int(t * SR) for t in SIGLA_PAROLA)
+    c, d = (int(t * SR) for t in SIGLA_SOLO_MUSICA)
+    n = SR // 100
+    letto = sigla[c:d]
+    while len(letto) < len(x) + 2 * n:
+        letto = unisci(letto, letto[::-1])
+    letto = letto[:len(x) + 2 * n].copy()
+    x = x.copy()
+    x[:n // 2] *= np.linspace(0, 1, n // 2)[:, None]
+    x[-2 * n:] *= np.linspace(1, 0, 2 * n)[:, None]
+    letto[n:n + len(x)] += x
+    return unisci(unisci(sigla[:a], letto), sigla[b:])
+
+
 def main():
     if len(sys.argv) < 2:
         errore("uso: bin/build-puntata 001 [ANNO]")
@@ -96,13 +123,21 @@ def main():
 
     with tempfile.TemporaryDirectory() as tmp:
         sigla = carica(ROOT / "asset/sigla.m4a")[:int(SIGLA_FINE * SR)]
+        parola = ricetta.get("parola")
+        if parola:
+            if not parola.get("audio"):
+                errore(f"manca la registrazione della parola \"{parola.get('testo', '?')}\" (parola: audio:)")
+            x = carica(cartella / parola["audio"],
+                       f"rubberband=pitch={float(parola.get('tono', 1))}:formant=preserved,highpass=f=80")
+            sigla = cambia_parola(sigla, livella(rifila(x), PAROLA_DB))
+            tappe.append((SIGLA_PAROLA[0], f"parola della sigla: {parola['testo']} ({len(rifila(x)) / SR:.2f} s)"))
         sigla[-SR:] *= np.linspace(1, 0, SR)[:, None]
-        hal = livella(rifila(sintesi("Millènnio.", tmp, 1.8, HAL, 0.3)), -15)
-        a, b = int((HAL_INIZIO - .2) * SR), int(HAL_INIZIO * SR) + len(hal)
+        annuncio = livella(rifila(sintesi("Millennio.", tmp, VOCE_ANNUNCIO, 2.4, ANNUNCIO, 0.3, 0.2)), -15)
+        a, b = int((ANNUNCIO_INIZIO - .2) * SR), int(ANNUNCIO_INIZIO * SR) + len(annuncio)
         sigla[:b + SR // 4] *= np.interp(np.arange(b + SR // 4), [a, a + SR // 5, b, b + SR // 4],
-                                         [1, db(HAL_MUSICA_DB), db(HAL_MUSICA_DB), 1])[:, None]
-        voci += [(0, sigla * db(3)), (int(HAL_INIZIO * SR), hal)]
-        tappe += [(0, "sigla"), (HAL_INIZIO, f"voce HAL ({len(hal) / SR:.1f} s)")]
+                                         [1, db(ANNUNCIO_MUSICA_DB), db(ANNUNCIO_MUSICA_DB), 1])[:, None]
+        voci += [(0, sigla * db(3)), (int(ANNUNCIO_INIZIO * SR), annuncio)]
+        tappe += [(0, "sigla"), (ANNUNCIO_INIZIO, f"annuncio ({len(annuncio) / SR:.1f} s)")]
 
         musica = carica(ROOT / "asset/musica.mp3")
         L = giro(musica)
@@ -116,7 +151,7 @@ def main():
                 pos += int((STACCO + .5) * SR)
                 continue
             if "testo" in p:
-                x, nome = sintesi(p["testo"], tmp, 1.1, PARLATO), "voce generata: " + p["testo"][:40]
+                x, nome = sintesi(p["testo"], tmp, VOCE_PARLATO, 1.1, PARLATO), "voce generata: " + p["testo"][:40]
             elif "audio" in p:
                 x, nome = carica(cartella / p["audio"], PARLATO), "registrazione: " + p["audio"]
             else:
@@ -167,7 +202,7 @@ def main():
                         "-metadata", f"date={cartella.parent.name}", str(out)], input=grezzo, capture_output=True)
     if r.returncode:
         errore("mp3: " + r.stderr.decode()[-800:])
-    for t, nome in tappe:
+    for t, nome in sorted(tappe):
         print(f"{int(t // 60)}:{t % 60:04.1f}  {nome}")
     print(f"giro {L / SR:.3f} s, durata {totale / SR:.1f} s\n-> {out.relative_to(ROOT)}")
 

@@ -1,5 +1,11 @@
 titolo: "Lo smartphone da mille euro (prova)"
 
+# La parola della sigla: "che ___ di merda". Senza questa voce resta "musica".
+parola:
+  testo: telefono
+  audio: parola-telefono.wav   # presa da una vecchia puntata
+  tono: 0.9                    # facoltativo: sotto 1 abbassa la voce
+
 # I pezzi vanno in onda in quest'ordine:
 #   testo:      letto da una voce generata
 #   audio:      una registrazione in questa cartella (vocale WhatsApp, m4a, mp3...)
