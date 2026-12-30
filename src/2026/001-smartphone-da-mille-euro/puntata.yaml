@@ -1,0 +1,25 @@
+titolo: "Lo smartphone da mille euro (prova)"
+
+# I pezzi vanno in onda in quest'ordine:
+#   testo:      letto da una voce generata
+#   audio:      una registrazione in questa cartella (vocale WhatsApp, m4a, mp3...)
+#   intervallo: stacco musicale
+pezzi:
+  - testo: >
+      Mille euro. È quello che possiamo spendere per un telefono nuovo.
+      E poi, che cosa ci facciamo? Mandiamo messaggi, guardiamo video,
+      e ogni tanto controlliamo che ore sono.
+  - testo: >
+      Eppure in tasca abbiamo uno studio di registrazione, una cinepresa
+      e un computer. Potremmo girare un film, scrivere un libro, inventare un mestiere.
+      Invece lo usiamo soprattutto per guardare quello che hanno fatto gli altri.
+  - intervallo: true
+  - testo: >
+      Si dice spesso che la colpa è della tecnologia. Io non ci credo.
+      La tecnologia è neutra: siamo noi a decidere se uno strumento
+      ci serve per creare, o soltanto per passare il tempo.
+  - testo: >
+      Allora, prima di comprare il prossimo telefono, proviamo a farci una domanda.
+      Che cosa ho creato, con quello che ho già?
+  - testo: >
+      Questa era una puntata di prova, letta da una voce sintetica. Alla prossima.
