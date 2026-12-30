@@ -9,11 +9,11 @@ Come portare le puntate da `build/` alle piattaforme con meno lavoro manuale pos
 - **Per programmare una puntata** si scrive `data: 2027-01-05` nella sua ricetta, si monta con `make puntata N=001` e si fa push
 - **Ogni mattina** l'automazione `.github/workflows/pubblica.yml` mette su feed e sito le puntate arrivate alla loro data
 - **Per spostarla** si cambia la data prima che esca
-- **Manca ancora** il [collegamento delle piattaforme](#collegare-le-piattaforme), che va fatto dai rispettivi account
+- **Il vecchio feed di Spotify** è stato reindirizzato al nostro il 30 dicembre 2026. Manca YouTube: vedi [collegare le piattaforme](#collegare-le-piattaforme)
 
 ## Da dove partiamo
 
-- Il feed letto oggi da Spotify e Apple è `https://anchor.fm/s/1312c510/podcast/rss`, gestito da Spotify, e contiene solo il trailer di 11 secondi del 2020
+- Fino al 30 dicembre 2026 Spotify e Apple leggevano il feed `https://anchor.fm/s/1312c510/podcast/rss`, gestito da Spotify, che conteneva solo il trailer di 11 secondi del 2020
 - Il podcast risulta già nel catalogo Apple, con quel feed
 - Il sito è su GitHub Pages: `https://yafb.net/millennio/`
 
@@ -35,7 +35,7 @@ Perché la B: la puntata è già una build, quindi il feed è solo un altro file
 
 | Piattaforma | Cosa si fa una volta sola | Poi |
 |---|---|---|
-| **Spotify** | [Reindirizzamento 301](https://support.spotify.com/us/creators/article/switching-away-from-spotify-for-creators-with-a-301-redirect/) dalle impostazioni, via web. Può richiedere 7 giorni: non cancellare l'account prima | Automatico |
+| **Spotify** | [Reindirizzamento 301](https://support.spotify.com/us/creators/article/switching-away-from-spotify-for-creators-with-a-301-redirect/) chiesto il 30 dicembre 2026. Può richiedere 7 giorni: non cancellare l'account prima | Automatico |
 | **Apple Podcasts** | Dovrebbe seguire lo stesso reindirizzamento, da controllare | Automatico |
 | **YouTube** | [Collegare il feed](https://support.google.com/youtube/answer/13525207?hl=it) da YouTube Studio. [L'Italia è tra i paesi abilitati](https://support.google.com/youtube/answer/14106258?hl=it) | Automatico, con la copertina come video |
 
