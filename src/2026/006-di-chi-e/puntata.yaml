@@ -1,0 +1,33 @@
+titolo: "Di chi è la tua intelligenza artificiale?"
+data: 2027-02-02
+descrizione: >
+  Se un assistente artificiale ricorda, scrive e decide insieme a noi, chi controlla
+  l'assistente controlla un pezzo della nostra libertà.
+parola: padrone
+demo: true        # aggiunge in coda l'avviso della voce sintetica
+
+pezzi:
+  - testo: >
+      Prova a immaginare un assistente che conosce i tuoi appuntamenti, i tuoi
+      documenti, il modo in cui scrivi, le cose che dimentichi. Comodissimo. Adesso
+      immagina che un giorno cambi le condizioni, e che tu non possa portarti via
+      niente.
+  - testo: >
+      Con un servizio qualunque è una seccatura. Con uno strumento che ti aiuta a
+      pensare è molto di più. È come se qualcuno cambiasse la serratura di casa mentre
+      sei fuori.
+  - testo: >
+      Francesco prova a costruire una strada diversa: una rete di piccoli assistenti che
+      girano sui propri dispositivi. La memoria resta in casa. L'intelligenza si può
+      prendere anche fuori, e si può cambiare quando serve.
+  - intervallo: true
+  - testo: >
+      Il punto non è rifiutare ogni servizio esterno. È tenere separati i pezzi. Da una
+      parte il motore, dall'altra i ricordi, dall'altra ancora le chiavi. Così, se un
+      pezzo sparisce, non sparisce tutto.
+  - testo: >
+      In questo il software aperto vale più del suo prezzo. Quello che puoi studiare, lo
+      puoi anche riparare e ricostruire.
+  - testo: >
+      Se agiamo nel mondo attraverso un assistente artificiale, chi comanda
+      l'assistente? Saremo proprietari, oppure ospiti in casa di qualcun altro?

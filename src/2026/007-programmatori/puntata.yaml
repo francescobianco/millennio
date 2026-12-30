@@ -1,0 +1,33 @@
+titolo: "Che cosa resta a chi programma?"
+data: 2026-12-30
+descrizione: >
+  Le macchine hanno imparato a scrivere codice. A chi programma resta la parte più
+  difficile: decidere che cosa vale la pena costruire, e controllare che sia giusto.
+parola: programma
+demo: true        # aggiunge in coda l'avviso della voce sintetica
+
+pezzi:
+  - testo: >
+      Hai passato vent'anni a imparare un mestiere. Un pomeriggio descrivi a una
+      macchina quello che ti serve, a parole tue. Dopo qualche minuto è fatto, e
+      funziona.
+  - testo: >
+      Che cosa provi? Francesco lo ha raccontato con una parola precisa: incredulità.
+      Non è paura e nemmeno rifiuto. È lo stupore di vedere delegato, in un attimo,
+      quello che per una carriera intera ha richiesto studio e fatica.
+  - testo: >
+      Se scrivere codice costa poco, il lavoro si sposta. Bisogna dire con chiarezza che
+      cosa vogliamo. Bisogna mettere dei limiti, preparare i controlli, riconoscere un
+      risultato sbagliato anche quando sembra bello.
+  - intervallo: true
+  - testo: >
+      E c'è un rischio nuovo. Possiamo riempire il mondo di programmi che funzionano, e
+      che nessuno capisce davvero. Finché vanno, tutto bene. Il problema arriva il
+      giorno in cui si fermano.
+  - testo: >
+      C'è però anche una bella notizia. Provare un'idea costa molto meno di prima. Chi
+      aveva un progetto nel cassetto, adesso può aprire il cassetto.
+  - testo: >
+      Per anni abbiamo imparato la lingua delle macchine. Ora tocca a noi spiegarci
+      bene. La programmazione sta finendo, oppure sta diventando l'arte di sapere che
+      cosa chiedere?

@@ -1,4 +1,9 @@
-titolo: "Lo smartphone da mille euro (prova)"
+titolo: "Che cosa ci facciamo con uno smartphone da mille euro?"
+data: 2026-12-30
+descrizione: >
+  In tasca abbiamo uno studio di registrazione, una cinepresa e un computer.
+  Eppure li usiamo soprattutto per guardare quello che hanno fatto gli altri.
+demo: true        # aggiunge in coda l'avviso della voce sintetica
 
 # La parola della sigla: "che ___ di merda", detta dalla voce di Paola.
 # Senza questa riga resta "musica", con la voce originale.
@@ -25,5 +30,3 @@ pezzi:
   - testo: >
       Allora, prima di comprare il prossimo telefono, proviamo a farci una domanda.
       Che cosa ho creato, con quello che ho già?
-  - testo: >
-      Questa era una puntata di prova, letta da una voce sintetica. Alla prossima.

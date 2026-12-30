@@ -1,0 +1,33 @@
+titolo: "E se l'intelligenza artificiale andasse piano?"
+data: 2026-12-30
+descrizione: >
+  Un vecchio computer che lavora tutta la notte può valere più di una risposta in due
+  secondi. Forse misuriamo la cosa sbagliata.
+parola: lentezza
+demo: true        # aggiunge in coda l'avviso della voce sintetica
+
+pezzi:
+  - testo: >
+      Quando facciamo una domanda a un'intelligenza artificiale, dopo tre secondi siamo
+      già impazienti. Però se affidiamo un lavoro a una persona, ci va benissimo
+      riceverlo domani mattina.
+  - testo: >
+      Perché alle macchine chiediamo sempre la fretta? Francesco fa esperimenti con
+      computer vecchi ed economici, di quelli che di solito finiscono in cantina. Sono
+      lenti, è vero. Ma hanno una cosa che a noi manca: tutta la notte libera.
+  - testo: >
+      Una macchina che produce poche parole al secondo è una pessima compagnia per
+      chiacchierare. Se invece la lasci lavorare da sola per otto ore, con un compito
+      chiaro e gli strumenti giusti, al risveglio potresti trovare qualcosa di utile.
+  - intervallo: true
+  - testo: >
+      Può fare una prima versione, brutta. Poi ricontrollarla, correggerla e
+      migliorarla, un giro dopo l'altro. È così che lavorano anche molte persone in
+      gamba.
+  - testo: >
+      C'è pure un vantaggio pratico: un computer che hai già non devi ricomprarlo. Il
+      tempo prende il posto della potenza.
+  - testo: >
+      Forse stiamo misurando l'intelligenza con il cronometro, quando dovremmo guardare
+      se il lavoro è finito. Quanto potrebbe fare quel vecchio computer in cantina, se
+      gli dessimo tempo e fiducia?

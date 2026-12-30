@@ -1,0 +1,28 @@
+# Ogni mattina pubblica le puntate arrivate alla data scritta nella ricetta
+name: Pubblica le puntate
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: pubblica
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -c "import yaml" 2>/dev/null || pip install --user --break-system-packages pyyaml
+      - run: bin/pubblica
+      - name: Salva e aggiorna il sito
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add docs
+          git diff --cached --quiet && { echo "Niente di nuovo"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Pubblica le puntate del giorno"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

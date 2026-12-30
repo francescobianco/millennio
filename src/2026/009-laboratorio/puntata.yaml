@@ -1,0 +1,33 @@
+titolo: "Si può innovare da un paese piccolo?"
+data: 2027-02-16
+descrizione: >
+  Una stanza, qualche strumento e un assistente artificiale: il laboratorio personale
+  può riportare l'innovazione dove non c'era più.
+parola: laboratorio
+demo: true        # aggiunge in coda l'avviso della voce sintetica
+
+pezzi:
+  - testo: >
+      In quasi ogni paese c'era qualcuno che aggiustava tutto. Una stanza piena di
+      cassetti, una lampada, l'odore dello stagno. Tu portavi una radio rotta, e tornava
+      a casa che suonava.
+  - testo: >
+      Quella stanza potrebbe tornare, con strumenti nuovi. Una stampante che crea
+      oggetti. Una piccola macchina che taglia e incide. Un'intelligenza artificiale che
+      ti aiuta a progettare il pezzo che non trovi più in commercio.
+  - testo: >
+      Francesco sogna un laboratorio così, dove mettere insieme informatica, elettronica
+      e curiosità. Prima ancora di essere un'attività, sarebbe un modo per scoprire che
+      cosa si può fare.
+  - intervallo: true
+  - testo: >
+      Per tanto tempo, per inventare qualcosa servivano capitali, uffici e una grande
+      città. Per certe idee oggi può bastare molto meno. Una persona sola può passare da
+      un disegno a un oggetto in pochi giorni.
+  - testo: >
+      E c'è una cosa che si capisce soltanto avendo gli attrezzi sul tavolo. Un
+      laboratorio serve anche per le cose che non sapevi di poter costruire. L'idea
+      arriva perché lo strumento è lì.
+  - testo: >
+      Quanto talento resta nascosto nei piccoli paesi, soltanto perché nessuno ha mai
+      acceso la luce in quella stanza?

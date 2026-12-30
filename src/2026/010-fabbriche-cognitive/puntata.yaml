@@ -1,0 +1,32 @@
+titolo: "Chi possiederà le fabbriche del pensiero?"
+data: 2027-02-23
+descrizione: >
+  Le macchine a vapore hanno moltiplicato la forza delle braccia. Gli agenti artificiali
+  possono moltiplicare il lavoro della mente. Di chi saranno?
+parola: fabbrica
+demo: true        # aggiunge in coda l'avviso della voce sintetica
+
+pezzi:
+  - testo: >
+      La fabbrica dell'Ottocento prendeva cotone e restituiva stoffa. Immagina adesso
+      una fabbrica che prende una richiesta e restituisce un progetto, un'analisi, un
+      programma. Senza ciminiera e senza sirena. Aperta anche di notte.
+  - testo: >
+      Francesco la chiama fabbrica cognitiva. Tanti assistenti artificiali che lavorano
+      insieme, e producono lavoro della mente su grande scala.
+  - testo: >
+      Per chi oggi vende le proprie ore di lavoro intellettuale è una scossa forte. Se
+      quel lavoro si produce a costi bassissimi, il tempo da solo non basta più a dare
+      un prezzo a quello che fai.
+  - intervallo: true
+  - testo: >
+      C'è però anche l'altro lato. Una bottega di tre persone potrebbe fare cose che
+      ieri richiedevano una grande azienda. Un artigiano, un piccolo studio, una
+      cooperativa potrebbero avere la propria fabbrica.
+  - testo: >
+      Tutto dipende da una parola vecchia: proprietà. Se le fabbriche saranno di pochi,
+      gli altri chiederanno il permesso di entrare. Se saranno di molti, potremmo vedere
+      fiorire migliaia di piccole imprese.
+  - testo: >
+      Quanta ricchezza riusciremo a produrre è una domanda importante. Ma ce n'è una che
+      viene prima. Chi avrà in mano le chiavi della fabbrica?

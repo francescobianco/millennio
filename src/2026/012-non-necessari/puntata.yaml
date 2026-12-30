@@ -1,0 +1,33 @@
+titolo: "Che cosa faremo quando non serviremo più?"
+data: 2027-03-02
+descrizione: >
+  Abbiamo passato secoli a liberarci dalla necessità. E se la parte difficile fosse
+  sapere che cosa fare della libertà?
+parola: lavoro
+demo: true        # aggiunge in coda l'avviso della voce sintetica
+
+pezzi:
+  - testo: >
+      Ti presentano una persona nuova, a cena. Dopo il nome, la prima domanda è quasi
+      sempre la stessa. E tu, che cosa fai? Rispondiamo con il nostro lavoro, come se
+      fosse il nostro cognome.
+  - testo: >
+      Ora immagina che quella domanda non abbia più senso. Le macchine fanno quasi
+      tutto, e lo fanno bene. Nessuno ha bisogno di te per mandare avanti il mondo. È
+      una bella notizia, o fa un po' paura?
+  - testo: >
+      Francesco automatizza cose per mestiere, e conosce questo paradosso da vicino.
+      Elimini un impegno, poi un altro, per avere finalmente tempo. Poi il tempo arriva,
+      e bisogna sapere che cosa farsene.
+  - intervallo: true
+  - testo: >
+      L'efficienza ti dice come fare prima una cosa. Non ti dirà mai quale cosa vale la
+      pena fare. Quella risposta non si può delegare.
+  - testo: >
+      Forse la troveremo in posti che non hanno mai avuto uno stipendio. Insegnare
+      qualcosa a un ragazzo. Coltivare una ricerca per pura curiosità. Stare con le
+      persone. Lasciare qualcosa a chi verrà dopo.
+  - testo: >
+      Finisce qui il primo giro di Millennio, dodici idee e una domanda per ciascuna.
+      L'ultima è per te. Se non dovessi più dimostrare a nessuno di essere utile, che
+      cosa sceglieresti di fare?

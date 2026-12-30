@@ -1,0 +1,32 @@
+titolo: "La matematica esiste o l'abbiamo inventata?"
+data: 2027-01-12
+descrizione: >
+  Se le macchine impareranno a dimostrare teoremi a basso costo, al matematico resterà
+  il lavoro più difficile: capire che cosa abbiamo trovato.
+parola: teorema
+demo: true        # aggiunge in coda l'avviso della voce sintetica
+
+pezzi:
+  - testo: >
+      Prima che nascesse il primo essere umano, due sassi vicino ad altri due sassi
+      facevano già quattro sassi? Se rispondi di sì, stai dicendo che la matematica
+      esisteva prima di noi.
+  - testo: >
+      Se invece rispondi di no, devi spiegare una cosa strana. Com'è che un'invenzione
+      nata nella nostra testa riesce a prevedere il moto dei pianeti?
+  - testo: >
+      È una discussione antica, e oggi si aggiunge un fatto nuovo. Le macchine stanno
+      imparando a dimostrare teoremi. Francesco immagina un futuro in cui le
+      dimostrazioni si estraggono come minerali: si scava, in automatico, dentro lo
+      spazio di tutte le matematiche possibili.
+  - intervallo: true
+  - testo: >
+      In quel futuro avremmo montagne di risultati veri, controllati e corretti. E quasi
+      nessuno che li abbia letti.
+  - testo: >
+      Il mestiere del matematico cambierebbe. Meno tempo a dimostrare, più tempo a
+      esplorare, a scegliere, a interpretare. Perché sapere che una cosa è vera, e
+      capire perché è vera, sono due esperienze diverse.
+  - testo: >
+      E allora la domanda è questa. Se una macchina scoprisse una matematica che nessun
+      essere umano riesce a comprendere, avremmo davvero ampliato la nostra conoscenza?

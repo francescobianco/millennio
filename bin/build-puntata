@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Monta una puntata: src/ANNO/NNN-tema/puntata.yaml -> build/ANNO/NNN-tema.mp3
 
-Uso: bin/build-puntata 001 [ANNO]     Servono ffmpeg, Piper, numpy e PyYAML.
+Uso: bin/build-puntata 007 [ANNO]     Servono ffmpeg, Piper, numpy e PyYAML.
 """
 import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -14,6 +14,10 @@ PIPER = Path(os.environ.get("PIPER_DIR", Path.home() / ".local/share/piper"))
 VOCE_PAROLA = PIPER / "voices/it_IT-paola-medium.onnx"
 VOCE_PARLATO = PIPER / "voices/it_IT-riccardo-x_low.onnx"
 SR = 44100
+
+# In coda alle puntate con "demo: true"
+AVVISO = "Questa era una puntata di prova, letta da una voce sintetica. Alla prossima."
+AVVISO_NOTE = "Puntata dimostrativa, letta da una voce sintetica generata al computer."
 
 # Regolazioni del montaggio (secondi e decibel)
 SIGLA_INIZIO = 4.65     # la sigla entra quando finisce la frase di intro.flac
@@ -130,13 +134,15 @@ def cambia_parola(sigla, x):
 
 def main():
     if len(sys.argv) < 2:
-        errore("uso: bin/build-puntata 001 [ANNO]")
+        errore("uso: bin/build-puntata 007 [ANNO]")
     n, anno = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "*"
     trovate = sorted((ROOT / "src").glob(f"{anno}/{n}-*/puntata.yaml"))
     if len(trovate) != 1:
         errore(f"per la puntata {n} ho trovato {len(trovate)} ricette, ne serve una (specifica l'anno?)")
     cartella = trovate[0].parent
     ricetta = yaml.safe_load(trovate[0].read_text())
+    pezzi = ricetta["pezzi"] + ([{"testo": AVVISO}] if ricetta.get("demo") else [])
+    note = " ".join(ricetta.get("descrizione", "").split() + (AVVISO_NOTE.split() if ricetta.get("demo") else []))
     tappe, voci = [], []           # voci: (inizio in campioni, audio)
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -171,7 +177,7 @@ def main():
         pos = inizio_fondo = attacco + len(sigla) - SR // 2
         pos += SR
         stacchi = []
-        for p in ricetta["pezzi"]:
+        for p in pezzi:
             if p.get("intervallo"):
                 stacchi.append((pos, pos + int(STACCO * SR)))
                 tappe.append((pos / SR, "intervallo"))
@@ -224,7 +230,7 @@ def main():
     ln += (f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
            f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     r = subprocess.run([*ing, "-af", ln, "-ar", str(SR), "-c:a", "libmp3lame", "-b:a", "192k",
-                        "-metadata", f"title={ricetta['titolo']}", "-metadata", "artist=Millennio",
+                        "-metadata", f"title={ricetta['titolo']}", "-metadata", "artist=Millennio", "-metadata", f"comment={note}",
                         "-metadata", "album=Millennio", "-metadata", f"track={int(n)}",
                         "-metadata", f"date={cartella.parent.name}", str(out)], input=grezzo, capture_output=True)
     if r.returncode:

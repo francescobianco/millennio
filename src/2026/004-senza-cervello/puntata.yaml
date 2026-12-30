@@ -1,0 +1,34 @@
+titolo: "Serve per forza imitare il cervello?"
+data: 2027-01-26
+descrizione: >
+  Per volare non abbiamo copiato le ali che battono. Per costruire macchine intelligenti
+  potrebbero esistere strade diverse dalle reti neurali.
+parola: cervello
+demo: true        # aggiunge in coda l'avviso della voce sintetica
+
+pezzi:
+  - testo: >
+      Per secoli abbiamo provato a volare imitando gli uccelli, con ali che sbattevano.
+      Poi siamo decollati con ali ferme e un motore. L'idea giusta era il volo, e le
+      piume non servivano.
+  - testo: >
+      Con l'intelligenza artificiale potremmo essere in una situazione simile. Oggi
+      quasi tutto passa dalle reti neurali, che prendono ispirazione dal cervello.
+      Funzionano molto bene. Ma sono l'unica strada?
+  - testo: >
+      Francesco sperimenta anche altrove. Sistemi che conservano la conoscenza in modo
+      esplicito, come regole e fatti che puoi aprire e leggere. Macchine che ragionano
+      per passi, un po' come un programma di scacchi che esplora le mosse.
+  - intervallo: true
+  - testo: >
+      Il vantaggio è che puoi chiedere: perché hai risposto così? E ottenere i passaggi,
+      uno per uno. C'è una bella differenza tra ricordare una risposta e saperla
+      ricostruire.
+  - testo: >
+      Anche la natura offre altri modelli. In un formicaio nessuna formica conosce il
+      progetto. Ognuna segue poche regole semplici, e insieme risolvono problemi
+      complicati.
+  - testo: >
+      Quindi proviamo a ribaltare la gara. Invece di chiederci qual è la macchina più
+      grande, chiediamoci questo: qual è il sistema più semplice che possiamo
+      onestamente chiamare intelligente?

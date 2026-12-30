@@ -1,0 +1,33 @@
+titolo: "Abbiamo il diritto di non diventare obsoleti?"
+data: 2026-12-30
+descrizione: >
+  Un reddito può sostituire uno stipendio, ma non può sostituire la capacità di capire e
+  riparare il mondo da cui dipendiamo.
+parola: futuro
+demo: true        # aggiunge in coda l'avviso della voce sintetica
+
+pezzi:
+  - testo: >
+      Quanti numeri di telefono sai a memoria? Una volta erano dieci, forse venti. Poi
+      ci ha pensato la rubrica, e li abbiamo dimenticati. Poco male. Ma che cosa succede
+      se dimentichiamo come si cura, come si costruisce, come si insegna?
+  - testo: >
+      Quando si parla di macchine che ci tolgono il lavoro, spesso la risposta è un
+      reddito per tutti. Potrebbe risolvere una parte del problema, quella dei soldi.
+      Francesco ne vede un'altra, più silenziosa.
+  - testo: >
+      Una persona che ha tutto quello che le serve, ma non sa più capire né riparare i
+      sistemi da cui dipende, è davvero libera? Non ce ne accorgeremmo subito.
+      Potrebbero bastare due o tre generazioni.
+  - intervallo: true
+  - testo: >
+      Da qui nasce una proposta: trattare le competenze come un bene comune, come
+      l'acqua o i boschi. Comunità che le custodiscono, le praticano e le insegnano,
+      anche quando una macchina farebbe prima.
+  - testo: >
+      E una regola da tenere a mente. Nessuna generazione dovrebbe automatizzare
+      qualcosa al punto da impedire alla successiva di riprenderselo.
+  - testo: >
+      Le macchine possono andare avanti. Noi, però, dobbiamo saper tornare indietro. A
+      che serve liberarci dal lavoro, se insieme al lavoro perdiamo la capacità di
+      decidere per noi?

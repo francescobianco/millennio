@@ -1,0 +1,33 @@
+titolo: "Il progresso arriva dal negozio sotto casa?"
+data: 2027-02-09
+descrizione: >
+  Una lampada a basso consumo da pochi euro può cambiare più case di un'invenzione
+  geniale che non usa nessuno.
+parola: progresso
+demo: true        # aggiunge in coda l'avviso della voce sintetica
+
+pezzi:
+  - testo: >
+      Quando pensiamo al progresso, pensiamo ai razzi. Poi guardi in cucina, e trovi una
+      lucina che si accende da sola quando apri lo sportello. L'hai pagata pochi euro,
+      nel negozio sotto casa.
+  - testo: >
+      Francesco ha fatto caso proprio a questo. In tanti paesi, una parte della vita
+      quotidiana è cambiata grazie a piccoli oggetti economici, venduti spesso nei
+      negozi cinesi. Nessuno ha dovuto seguire un corso. Li compri, li usi, e la
+      giornata funziona un po' meglio.
+  - testo: >
+      Spesso con il software facciamo il contrario. Arriva un sistema enorme e costoso,
+      e pretende che tutti cambino abitudini da lunedì mattina. Poi ci stupiamo se le
+      persone tornano al foglio di carta.
+  - intervallo: true
+  - testo: >
+      E se copiassimo la lucina? Piccoli strumenti digitali che fanno una cosa sola,
+      costano poco e si capiscono subito. Uno alla volta, senza rivoluzioni.
+  - testo: >
+      Perché avere una tecnologia e usarla davvero sono due cose diverse. In mezzo ci
+      sono le abitudini, i prezzi, la fiducia. Un posto diventa moderno quando il nuovo
+      entra nella vita di tutti i giorni.
+  - testo: >
+      Allora ti lascio con una scelta. Conta di più una grande invenzione usata da
+      pochi, o un piccolo miglioramento adottato da milioni di persone?

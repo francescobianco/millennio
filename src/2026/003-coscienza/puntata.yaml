@@ -1,0 +1,33 @@
+titolo: "Una macchina può accorgersi di esistere?"
+data: 2027-01-19
+descrizione: >
+  Un automa che non incontra ostacoli esegue e basta. Quando sbatte contro un limite,
+  forse, deve cominciare a pensare a sé stesso.
+parola: coscienza
+demo: true        # aggiunge in coda l'avviso della voce sintetica
+
+pezzi:
+  - testo: >
+      Immagina un piccolo robot che cammina in linea retta. Finché la strada è libera,
+      va avanti. Non ha bisogno di sapere chi è, né dove si trova. Poi trova un muro.
+  - testo: >
+      Adesso qualcosa deve cambiare. Per superare il muro, il robot deve farsi un'idea
+      di dove finisce il muro e di dove comincia lui. Deve costruirsi una specie di
+      immagine di sé.
+  - testo: >
+      È un'ipotesi su cui Francesco lavora da anni. La coscienza potrebbe nascere
+      dall'ostacolo. Non sarebbe un ingrediente che qualcuno aggiunge da fuori, ma una
+      cosa che emerge quando un sistema è costretto a fare i conti con i propri limiti.
+  - intervallo: true
+  - testo: >
+      Attenzione, questa non è una prova. Un robot che gira intorno a un muro non è
+      cosciente per questo. È però una condizione che si può costruire, osservare e
+      studiare.
+  - testo: >
+      E pensandoci, succede anche a noi. Ci accorgiamo del ginocchio quando fa male. Ci
+      chiediamo chi siamo quando qualcosa va storto. Nei giorni lisci, di solito,
+      andiamo avanti e basta.
+  - testo: >
+      Rimane il dubbio più difficile. Come distinguiamo qualcosa che è cosciente, da
+      qualcosa che si comporta esattamente come se lo fosse? Te lo chiede una voce
+      sintetica.

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Millennio</title>
+    <link>https://yafb.net/millennio/</link>
+    <atom:link href="https://yafb.net/millennio/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Una voce, un&#x27;idea, pochi minuti. Millennio è il podcast di Francesco Bianco sulla tecnologia e sul futuro: ogni puntata parte da una cosa concreta e finisce con una domanda. Le puntate di questo primo ciclo sono dimostrative e lette da una voce sintetica generata al computer.</description>
+    <language>it</language>
+    <copyright>Francesco Bianco</copyright>
+    <itunes:author>Francesco Bianco</itunes:author>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>true</itunes:explicit>
+    <itunes:category text="Technology"/>
+    <itunes:image href="https://yafb.net/millennio/img/copertina-podcast.jpg"/>
+    <item>
+      <title>Abbiamo il diritto di non diventare obsoleti?</title>
+      <description>Un reddito può sostituire uno stipendio, ma non può sostituire la capacità di capire e riparare il mondo da cui dipendiamo. Puntata dimostrativa, letta da una voce sintetica generata al computer.</description>
+      <link>https://yafb.net/millennio/</link>
+      <guid isPermaLink="false">millennio-2026-011-non-diventare-obsoleti</guid>
+      <pubDate>Wed, 30 Dec 2026 06:03:00 +0100</pubDate>
+      <enclosure url="https://yafb.net/millennio/puntate/2026/011-non-diventare-obsoleti.mp3" length="2690585" type="audio/mpeg"/>
+      <itunes:duration>112</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>true</itunes:explicit>
+    </item>
+    <item>
+      <title>Che cosa resta a chi programma?</title>
+      <description>Le macchine hanno imparato a scrivere codice. A chi programma resta la parte più difficile: decidere che cosa vale la pena costruire, e controllare che sia giusto. Puntata dimostrativa, letta da una voce sintetica generata al computer.</description>
+      <link>https://yafb.net/millennio/</link>
+      <guid isPermaLink="false">millennio-2026-007-programmatori</guid>
+      <pubDate>Wed, 30 Dec 2026 06:02:00 +0100</pubDate>
+      <enclosure url="https://yafb.net/millennio/puntate/2026/007-programmatori.mp3" length="2545158" type="audio/mpeg"/>
+      <itunes:duration>106</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>true</itunes:explicit>
+    </item>
+    <item>
+      <title>E se l&#x27;intelligenza artificiale andasse piano?</title>
+      <description>Un vecchio computer che lavora tutta la notte può valere più di una risposta in due secondi. Forse misuriamo la cosa sbagliata. Puntata dimostrativa, letta da una voce sintetica generata al computer.</description>
+      <link>https://yafb.net/millennio/</link>
+      <guid isPermaLink="false">millennio-2026-005-intelligenza-lenta</guid>
+      <pubDate>Wed, 30 Dec 2026 06:01:00 +0100</pubDate>
+      <enclosure url="https://yafb.net/millennio/puntate/2026/005-intelligenza-lenta.mp3" length="2691842" type="audio/mpeg"/>
+      <itunes:duration>112</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>true</itunes:explicit>
+    </item>
+    <item>
+      <title>Che cosa ci facciamo con uno smartphone da mille euro?</title>
+      <description>In tasca abbiamo uno studio di registrazione, una cinepresa e un computer. Eppure li usiamo soprattutto per guardare quello che hanno fatto gli altri. Puntata dimostrativa, letta da una voce sintetica generata al computer.</description>
+      <link>https://yafb.net/millennio/</link>
+      <guid isPermaLink="false">millennio-2026-000-smartphone-da-mille-euro</guid>
+      <pubDate>Wed, 30 Dec 2026 06:00:00 +0100</pubDate>
+      <enclosure url="https://yafb.net/millennio/puntate/2026/000-smartphone-da-mille-euro.mp3" length="2113833" type="audio/mpeg"/>
+      <itunes:duration>88</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>true</itunes:explicit>
+    </item>
+  </channel>
+</rss>

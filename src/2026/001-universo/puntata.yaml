@@ -1,0 +1,33 @@
+titolo: "Possiamo capire l'universo se ne facciamo parte?"
+data: 2027-01-05
+descrizione: >
+  Un simulatore può riprodurre la pioggia senza bagnare nessuno. Le nostre teorie
+  spiegano come funziona l'universo: ci dicono anche che cosa è?
+parola: universo
+demo: true        # aggiunge in coda l'avviso della voce sintetica
+
+pezzi:
+  - testo: >
+      Un computer può simulare un temporale. Calcola le nuvole, il vento, ogni singola
+      goccia. Eppure dentro quel computer non si bagna nessuno.
+  - testo: >
+      Francesco costruisce sistemi informatici per mestiere, e da questa immagine è
+      partito per scrivere un libro sull'esistenza. La domanda è semplice da dire.
+      Quando la scienza descrive l'universo, ci sta spiegando che cosa è, oppure
+      soltanto come si comporta?
+  - testo: >
+      Sono due cose diverse. Posso conoscere tutte le regole degli scacchi e non sapere
+      di che legno sono fatti i pezzi. Allo stesso modo possiamo prevedere un'eclissi al
+      secondo, e non sapere perché esista qualcosa invece di niente.
+  - intervallo: true
+  - testo: >
+      C'è poi un problema più scomodo. Chi studia un motore può spegnerlo, smontarlo e
+      guardarlo da fuori. Con l'universo non si può fare. Siamo un pezzo del motore che
+      prova a capire il motore.
+  - testo: >
+      Forse alcuni limiti della nostra conoscenza vengono proprio da qui. Magari i
+      nostri strumenti sono buoni, e il guaio è il punto da cui guardiamo: siamo dentro,
+      e un fuori non ce l'abbiamo.
+  - testo: >
+      Resta una domanda aperta. Possiamo comprendere fino in fondo l'universo, essendo
+      noi stessi una parte dell'universo?

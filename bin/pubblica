@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Pubblica le puntate arrivate alla loro data: mp3, docs/feed.xml e lista nel sito.
+
+Uso: bin/pubblica [AAAA-MM-GG]     Senza data usa oggi, ora italiana.
+Le puntate senza "data" nella ricetta non vengono pubblicate.
+"""
+import re, shutil, sys
+from datetime import date, datetime, time, timedelta
+from email.utils import format_datetime
+from html import escape
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+SITO = "https://yafb.net/millennio"
+ROMA = ZoneInfo("Europe/Rome")
+ORA = 6                 # ora di uscita
+BITRATE = 192_000       # quello di build-puntata, serve per la durata
+ESPLICITO = "true"      # "che ___ di me..." nella sigla
+TITOLO = "Millennio"
+AUTORE = "Francesco Bianco"
+DESCRIZIONE = ("Una voce, un'idea, pochi minuti. Millennio è il podcast di Francesco Bianco sulla tecnologia "
+               "e sul futuro: ogni puntata parte da una cosa concreta e finisce con una domanda. "
+               "Le puntate di questo primo ciclo sono dimostrative e lette da una voce sintetica generata al computer.")
+AVVISO = "Puntata dimostrativa, letta da una voce sintetica generata al computer."
+MESI = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
+
+
+def puntate(oggi):
+    trovate = []
+    for f in sorted((ROOT / "src").glob("*/*/puntata.yaml")):
+        r = yaml.safe_load(f.read_text())
+        if not r.get("data") or r["data"] > oggi:
+            continue
+        nome, anno = f.parent.name, f.parent.parent.name
+        mp3 = ROOT / "build" / anno / f"{nome}.mp3"
+        if not mp3.is_file():
+            sys.exit(f"ERRORE: manca {mp3.relative_to(ROOT)}, lancia make puntata N={nome[:3]} ANNO={anno}")
+        trovate.append({"titolo": r["titolo"], "testo": " ".join(r.get("descrizione", "").split()),
+                        "demo": bool(r.get("demo")), "data": r["data"], "mp3": mp3,
+                        "percorso": f"puntate/{anno}/{nome}.mp3", "id": f"millennio-{anno}-{nome}"})
+    trovate.sort(key=lambda p: (p["data"], p["id"]))
+    for i, p in enumerate(trovate):       # stesso giorno: un minuto di distanza, per l'ordine
+        prima = sum(q["data"] == p["data"] for q in trovate[:i])
+        p["uscita"] = datetime.combine(p["data"], time(ORA), ROMA) + timedelta(minutes=prima)
+    return trovate[::-1]
+
+
+def voce_feed(p):
+    s = round(p["mp3"].stat().st_size * 8 / BITRATE)
+    testo = escape(p["testo"] + (" " + AVVISO if p["demo"] else ""))
+    return f"""    <item>
+      <title>{escape(p['titolo'])}</title>
+      <description>{testo}</description>
+      <link>{SITO}/</link>
+      <guid isPermaLink="false">{p['id']}</guid>
+      <pubDate>{format_datetime(p['uscita'])}</pubDate>
+      <enclosure url="{SITO}/{p['percorso']}" length="{p['mp3'].stat().st_size}" type="audio/mpeg"/>
+      <itunes:duration>{s}</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>{ESPLICITO}</itunes:explicit>
+    </item>"""
+
+
+def voce_sito(p):
+    d = p["data"]
+    return f"""      <li>
+        <h3>{escape(p['titolo'])}</h3>
+        <p class="handle"><time datetime="{d}">{d.day} {MESI[d.month - 1]} {d.year}</time></p>
+        <p>{escape(p['testo'])}</p>
+        <audio controls preload="none" src="{p['percorso']}" aria-label="{escape(p['titolo'])}"></audio>
+      </li>"""
+
+
+def main():
+    oggi = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.now(ROMA).date()
+    elenco = puntate(oggi)
+    for p in elenco:
+        dest = DOCS / p["percorso"]
+        if not dest.is_file() or dest.read_bytes() != p["mp3"].read_bytes():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(p["mp3"], dest)
+            print("pubblicata:", p["titolo"])
+    voci = "\n".join(map(voce_feed, elenco))
+    (DOCS / "feed.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{TITOLO}</title>
+    <link>{SITO}/</link>
+    <atom:link href="{SITO}/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>{escape(DESCRIZIONE)}</description>
+    <language>it</language>
+    <copyright>{AUTORE}</copyright>
+    <itunes:author>{AUTORE}</itunes:author>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>{ESPLICITO}</itunes:explicit>
+    <itunes:category text="Technology"/>
+    <itunes:image href="{SITO}/img/copertina-podcast.jpg"/>
+{voci}
+  </channel>
+</rss>
+""")
+    pagina = DOCS / "index.html"
+    html, n = re.subn(r"(<!-- puntate -->\n).*?( *<!-- /puntate -->)",
+                      lambda m: m[1] + "\n".join(map(voce_sito, elenco)) + "\n" + m[2], pagina.read_text(), flags=re.S)
+    if n != 1:
+        sys.exit("ERRORE: in docs/index.html mancano i segni <!-- puntate -->")
+    pagina.write_text(html)
+    print(f"{len(elenco)} puntate nel feed al {oggi}")
+
+
+main()
