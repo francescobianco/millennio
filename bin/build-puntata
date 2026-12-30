@@ -11,6 +11,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PIPER = Path(os.environ.get("PIPER_DIR", Path.home() / ".local/share/piper"))
+VOCE_PAROLA = PIPER / "voices/it_IT-paola-medium.onnx"
 VOCE_PARLATO = PIPER / "voices/it_IT-riccardo-x_low.onnx"
 SR = 44100
 
@@ -21,6 +22,13 @@ SIGLA_FINE = 11.8
 SIGLA_PAROLA = (6.575, 7.235)   # dove dice "musica" in sigla.m4a
 SIGLA_SOLO_MUSICA = (5.88, 6.24)  # musica senza voce, per riempire sotto la parola nuova
 PAROLA_DB = -20
+SIGLA_TITOLO = (2.8, 6.0)       # "tecnologia fuori dal coro", da pompare
+SIGLA_FRASE = (6.2, 7.88)       # "che musica di merda", da pompare
+FRASE_DB = -15.5
+BEEP_INIZIO = 7.45      # primo beep, sull'attacco di "tecnologia"
+BEEP_PASSO = 1.1        # la cadenza dei colpi in atmosfera.flac: restano a tempo
+BEEP_PICCO_DB = -9
+ATMOSFERA_DB = -23
 LOOP = 6.0              # durata approssimativa del giro di musica.mp3
 FONDO_DB = -27          # musica sotto il parlato
 STACCO_DB = -8          # musica in primo piano
@@ -28,6 +36,8 @@ STACCO = 3.0
 PAUSA = 0.7
 LUFS = -16
 
+FRASE = ("highpass=f=90,acompressor=threshold=0.015:ratio=6:attack=3:release=70:knee=3,"
+         "equalizer=f=2800:t=q:w=1:g=3")
 PARLATO = ("highpass=f=80,acompressor=threshold=0.1:ratio=3:makeup=2")
 
 
@@ -83,6 +93,19 @@ def giro(musica):
     return max(lag, key=lambda k: float(np.dot(m[:n:4], m[k:k + n:4])))
 
 
+def pompa(sigla, inizio, fine):
+    """Comprime e alza un pezzo della sigla (in secondi), sfumando ai bordi."""
+    a, b = int(inizio * SR), int(fine * SR)
+    r = ffmpeg("-v", "error", "-f", "f32le", "-ar", SR, "-ac", 2, "-i", "-", "-af", FRASE,
+               "-f", "f32le", "-", input=sigla[a:b].astype(np.float32).tobytes())
+    x = livella(np.frombuffer(r.stdout, np.float32).reshape(-1, 2), FRASE_DB)
+    n = SR // 20
+    f = np.interp(np.arange(len(x)), [0, n, len(x) - n, len(x)], [0, 1, 1, 0])[:, None]
+    sigla = sigla.copy()
+    sigla[a:a + len(x)] = sigla[a:a + len(x)] * (1 - f) + x * f
+    return sigla
+
+
 def unisci(a, b, n=SR // 100):
     """Attacca due pezzi con una breve dissolvenza, senza scatti."""
     f = np.linspace(0, 1, n)[:, None]
@@ -119,18 +142,29 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         sigla = carica(ROOT / "asset/sigla.m4a")[:int(SIGLA_FINE * SR)]
         parola = ricetta.get("parola")
+        originale = len(sigla)
         if parola:
-            if not parola.get("audio"):
-                errore(f"manca la registrazione della parola \"{parola.get('testo', '?')}\" (parola: audio:)")
-            x = carica(cartella / parola["audio"],
-                       f"rubberband=pitch={float(parola.get('tono', 1))}:formant=preserved,highpass=f=80")
-            sigla = cambia_parola(sigla, livella(rifila(x), PAROLA_DB))
-            tappe.append((SIGLA_INIZIO + SIGLA_PAROLA[0], f"parola della sigla: {parola['testo']} ({len(rifila(x)) / SR:.2f} s)"))
+            x = rifila(sintesi(f"{parola}.", tmp, VOCE_PAROLA, 1.15, "highpass=f=80"))
+            sigla = cambia_parola(sigla, livella(x, PAROLA_DB))
+            tappe.append((SIGLA_INIZIO + SIGLA_PAROLA[0], f"parola della sigla: {parola} ({len(x) / SR:.2f} s)"))
+        sigla = pompa(sigla, *SIGLA_TITOLO)
+        sigla = pompa(sigla, SIGLA_FRASE[0], SIGLA_FRASE[1] + (len(sigla) - originale) / SR)
         sigla[-SR:] *= np.linspace(1, 0, SR)[:, None]
         intro = livella(carica(ROOT / "asset/intro.flac"), INTRO_DB)
         attacco = int(SIGLA_INIZIO * SR)
         voci += [(0, intro), (attacco, sigla * db(3))]
         tappe += [(0, f"intro ({len(intro) / SR:.1f} s)"), (SIGLA_INIZIO, "sigla")]
+
+        # Gabbia ritmica: atmosfera che cresce dall'intro, beep fino a dopo la frase
+        voci.append((0, livella(carica(ROOT / "asset/atmosfera.flac"), ATMOSFERA_DB)))
+        beep = [carica(ROOT / f"asset/beep-{i}.flac") for i in (1, 2)]
+        fine_frase = SIGLA_INIZIO + SIGLA_FRASE[1] + (len(sigla) - originale) / SR
+        t, i = BEEP_INIZIO, 0
+        while t < fine_frase + BEEP_PASSO / 2:
+            b = beep[i % 2]
+            voci.append((int(t * SR), b * db(BEEP_PICCO_DB) / np.abs(b).max()))
+            t, i = t + BEEP_PASSO, i + 1
+        tappe += [(0, "atmosfera"), (BEEP_INIZIO, f"{i} beep, uno ogni {BEEP_PASSO} s")]
 
         musica = carica(ROOT / "asset/musica.mp3")
         L = giro(musica)

@@ -1,10 +1,8 @@
 titolo: "Lo smartphone da mille euro (prova)"
 
-# La parola della sigla: "che ___ di merda". Senza questa voce resta "musica".
-parola:
-  testo: telefono
-  audio: parola-telefono.wav   # presa da una vecchia puntata
-  tono: 0.9                    # facoltativo: sotto 1 abbassa la voce
+# La parola della sigla: "che ___ di merda", detta dalla voce di Paola.
+# Senza questa riga resta "musica", con la voce originale.
+parola: telefono
 
 # I pezzi vanno in onda in quest'ordine:
 #   testo:      letto da una voce generata
