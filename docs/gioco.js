@@ -12,14 +12,18 @@
   const N = ALFABETO.length;
   const caso = n => Math.floor(Math.random() * n);
   const muovi = (s, i, verso = 1) => s.map((v, k) => (v + (k === i ? verso : -verso) + N) % N);
-  const parola = s => s.map(v => ALFABETO[v]).join("");
+
+  // Una parola vale letta per righe, oppure in cerchio: in senso orario o antiorario, da qualsiasi angolo
+  const CERCHIO = [0, 1, 3, 2], POSTI = [0, 1, 2, 3];
+  const LETTURE = [POSTI, ...POSTI.flatMap(da => [1, 3].map(passo => POSTI.map(i => CERCHIO[(da + passo * i) % 4])))];
+  const trova = s => LETTURE.map(posti => posti.map(i => ALFABETO[s[i]]).join("")).find(p => PAROLE.includes(p));
 
   // Si parte da una parola e si torna indietro a caso: sembra casuale, ma la soluzione è vicina
   let stato;
   do {
     stato = [...PAROLE[caso(PAROLE.length)]].map(c => ALFABETO.indexOf(c));
     for (let i = 0; i < MESCOLATE; i++) stato = muovi(stato, caso(4), -1);
-  } while (PAROLE.includes(parola(stato)));
+  } while (trova(stato));
 
   const ANGOLI = ["in alto a sinistra", "in alto a destra", "in basso a sinistra", "in basso a destra"];
   const gioco = document.createElement("div");
@@ -46,8 +50,8 @@
   });
 
   function controlla() {
-    const p = parola(stato);
-    if (!PAROLE.includes(p)) return;
+    const p = trova(stato);
+    if (!p) return;
     gioco.classList.add("vinto");
     premio.querySelector("p").textContent = p;
     const v = document.createElement("iframe");
